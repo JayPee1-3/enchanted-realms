@@ -73,11 +73,11 @@ for t in pages:
 # Atlas tiles -> add kingdom grid to atlas
 tiles = '<div class="tiles">' + ''.join(f'<a class="tile" href="{slug(k)}.html" style="--c:{c}"><span class="ti">{i}</span><b>{html.escape(k)}</b><small>{html.escape(s)}</small></a>' for k,s,c,i in KINGS) + '</div>'
 home = ('<p class="lead">Nine kingdoms share the Enchanted Realms. This is the party\'s journal: everything here is what the characters know or have heard - and stories are what people believe, not always the truth.</p>'
- '<div class="panel"><h3>Last time...</h3><p>Nothing yet - the adventure begins after Session 0. Characters start at level 2.</p><p><a class="btn" href="chronicle.html">Read the Chronicle →</a></p></div>'
+ '<div class="panel"><h3>Last time...</h3><p>Nothing yet - the adventure begins at Session 0 on Saturday 9 January 2027. Characters start at level 2.</p><p><a class="btn" href="chronicle.html">Read the Chronicle →</a></p></div>'
  '<h2>The Kingdoms</h2>' + tiles +
  '<h2>The Journal</h2><div class="tiles small">' + ''.join(f'<a class="tile" href="{slug(t)}.html"><span class="ti">{ICON[t]}</span><b>{t}</b></a>' for t in JOURNAL+WORLD) + '</div>')
 open('site/index.html','w').write(page('The Enchanted Realms', home, None, "The Players' Journal", over='Being a true account of'))
-KEY = open(os.path.join(os.path.dirname(__file__),'web3forms_key.txt')).read().strip() if os.path.exists(os.path.join(os.path.dirname(__file__),'web3forms_key.txt')) else 'YOUR_ACCESS_KEY'
+KEY = open('/home/claude/journal/web3forms_key.txt').read().strip() if os.path.exists('/home/claude/journal/web3forms_key.txt') else 'YOUR_ACCESS_KEY'
 form = f"""<p class="lead">Got a theory about the Hollow King? A suggestion for the next session? Something you noticed that nobody else did? Write it here and it goes straight to the DM.</p>
 <form id="theory" class="codex" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="{KEY}">
