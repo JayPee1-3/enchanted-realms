@@ -41,7 +41,7 @@ def nav(active):
     s = '<div class="top"><a class="brand" href="index.html"><span class="sigil">❂</span><span>The Enchanted<br>Realms</span></a>'
     s += '<ul class="home"><li><a href="index.html"' + (' class="on"' if active is None else '') + '><span class="ic">🏰</span>Home</a></li></ul>'
     s += '<input id="q" type="search" placeholder="Search the journal..." autocomplete="off"><ul id="qr"></ul></div>'
-    s += '<h4>Our Journal</h4><ul>' + ''.join(item(t,ICON[t]) for t in JOURNAL) + '</ul>'
+    s += '<h4>Our Journal</h4><ul>' + ''.join(item(t,ICON[t]) for t in JOURNAL) + item('Share a Theory','🪶') + '</ul>'
     s += '<h4>The World</h4><ul>' + ''.join(item(t,ICON[t]) for t in WORLD) + '</ul>'
     s += '<h4>The Kingdoms</h4><ul>' + ''.join(item(k,None,c) for k,_,c,_ in KINGS) + '</ul>'
     return s
@@ -77,6 +77,29 @@ home = ('<p class="lead">Nine kingdoms share the Enchanted Realms. This is the p
  '<h2>The Kingdoms</h2>' + tiles +
  '<h2>The Journal</h2><div class="tiles small">' + ''.join(f'<a class="tile" href="{slug(t)}.html"><span class="ti">{ICON[t]}</span><b>{t}</b></a>' for t in JOURNAL+WORLD) + '</div>')
 open('site/index.html','w').write(page('The Enchanted Realms', home, None, "The Players' Journal", over='Being a true account of'))
+KEY = open(os.path.join(os.path.dirname(__file__),'web3forms_key.txt')).read().strip() if os.path.exists(os.path.join(os.path.dirname(__file__),'web3forms_key.txt')) else 'YOUR_ACCESS_KEY'
+form = f"""<p class="lead">Got a theory about the Hollow King? A suggestion for the next session? Something you noticed that nobody else did? Write it here and it goes straight to the DM.</p>
+<form id="theory" class="codex" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="{KEY}">
+<input type="hidden" name="from_name" value="The Enchanted Realms - Players' Journal">
+<input type="hidden" name="subject" id="subj" value="New message from the Players' Journal">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<label>Who is writing?<select name="player" id="player" required><option value="">Choose...</option><option>Justin A</option><option>Nicholas V</option><option>Ali G</option><option>James</option><option>Other</option></select></label>
+<label>What is it?<select name="type" id="type" required><option>Theory</option><option>Suggestion</option><option>Question for the DM</option><option>Something we found</option></select></label>
+<label>Your message<textarea name="message" rows="8" required placeholder="Write your theory, suggestion or question..."></textarea></label>
+<button type="submit" class="btn">Seal and send to the DM</button>
+<p id="sent" class="panel" hidden><b>Your message is on its way to the DM.</b> Only the DM can read it.</p>
+</form>
+<p><em>Only the DM receives these. They are not shown on this site.</em></p>
+<script>
+document.getElementById('theory').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target,b=f.querySelector('button');
+ document.getElementById('subj').value='New '+document.getElementById('type').value.toLowerCase()+' from '+document.getElementById('player').value+' - Enchanted Realms';
+ b.disabled=true;b.textContent='Sending...';
+ try{{const r=await fetch(f.action,{{method:'POST',body:new FormData(f)}});const j=await r.json();
+  if(j.success){{f.querySelectorAll('label,button').forEach(x=>x.hidden=true);document.getElementById('sent').hidden=false}}
+  else throw new Error(j.message)}}catch(err){{b.disabled=false;b.textContent='Seal and send to the DM';alert('Sorry, that did not send. Please try again, or message the DM on Discord.')}}}});
+</script>"""
+open('site/share-a-theory.html','w').write(page('Share a Theory', form, 'Share a Theory', 'A word in the DM\'s ear', over='Our Journal'))
 open('site/search-index.json','w').write(json.dumps(index))
 for f in ('style.css','search.js'): shutil.copy(f, 'site/'+f)
 shutil.copytree('art','site/art',dirs_exist_ok=True)

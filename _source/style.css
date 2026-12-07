@@ -86,3 +86,9 @@ footer{margin-top:44px;font:600 11px "Cinzel",serif;letter-spacing:.22em;text-tr
 #side ul.home{margin:0 0 10px}
 #hometab{display:none}
 @media (max-width:900px){#hometab{display:block;position:fixed;top:12px;left:66px;z-index:11;background:#3b2717;color:#e8c77a;border:1px solid #a8782c;border-radius:4px;font:600 14px "Cinzel",serif;padding:7px 12px;text-decoration:none}}
+form.codex{display:flex;flex-direction:column;gap:14px;margin:20px 0;padding:22px 26px;border:1px solid #5a3d22;outline:1px solid #5a3d22;outline-offset:3px;background:rgba(255,248,228,.45)}
+form.codex label{display:flex;flex-direction:column;gap:4px;font:700 14px "Cinzel",serif;letter-spacing:.12em;text-transform:uppercase;color:#5a2e12}
+form.codex select,form.codex textarea{font:18px "EB Garamond",serif;color:var(--ink);background:rgba(255,252,240,.85);border:1px solid #8a6b3e;border-radius:3px;padding:8px 10px}
+form.codex textarea{resize:vertical;min-height:160px}
+form.codex .btn{align-self:center;padding:8px 22px;font-size:14px;cursor:pointer}
+form.codex .hp{display:none}
