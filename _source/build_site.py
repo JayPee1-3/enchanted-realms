@@ -38,9 +38,9 @@ def nav(active):
         cls=' class="on"' if t==active else ''
         dot=f'<span class="dot" style="background:{color}"></span>' if color else f'<span class="ic">{icon}</span>'
         return f'<li><a href="{slug(t)}.html"{cls}>{dot}{html.escape(t)}</a></li>'
-    s = '<a class="brand" href="index.html"><span class="sigil">❂</span><span>The Enchanted<br>Realms</span></a>'
-    s += '<input id="q" type="search" placeholder="Search the journal..." autocomplete="off"><ul id="qr"></ul>'
+    s = '<div class="top"><a class="brand" href="index.html"><span class="sigil">❂</span><span>The Enchanted<br>Realms</span></a>'
     s += '<ul class="home"><li><a href="index.html"' + (' class="on"' if active is None else '') + '><span class="ic">🏰</span>Home</a></li></ul>'
+    s += '<input id="q" type="search" placeholder="Search the journal..." autocomplete="off"><ul id="qr"></ul></div>'
     s += '<h4>Our Journal</h4><ul>' + ''.join(item(t,ICON[t]) for t in JOURNAL) + '</ul>'
     s += '<h4>The World</h4><ul>' + ''.join(item(t,ICON[t]) for t in WORLD) + '</ul>'
     s += '<h4>The Kingdoms</h4><ul>' + ''.join(item(k,None,c) for k,_,c,_ in KINGS) + '</ul>'
@@ -50,7 +50,7 @@ def page(title, inner, active, sub='', color='#b8862f', crumb='', seal='', over=
 <title>{html.escape(title) if title=='The Enchanted Realms' else html.escape(title)+' · The Enchanted Realms'}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body style="--accent:{color}">
-<button id="menu" aria-label="Menu">☰</button>
+<button id="menu" aria-label="Menu">☰</button><a id="hometab" href="index.html">🏰 Home</a>
 <nav id="side">{nav(active)}</nav>
 <main><div class="sheet"><img class="cn tl" src="art/corner.svg" alt=""><img class="cn tr" src="art/corner.svg" alt=""><img class="cn bl" src="art/corner.svg" alt=""><img class="cn br" src="art/corner.svg" alt="">
 <img class="sig s1" src="art/sigil.svg" alt=""><img class="sig s2" src="art/sigil.svg" alt=""><div class="runes r1">ᚠᚢᚦ ᚨᚱᚲ<br>ᚷᚹ ᚺᚾ<br>ᛁᛃᛇ<br>ᛈᛉᛊ ᛏ</div><div class="runes r2">ᛒᛖᛗ<br>ᛚᛜ ᛞᛟ<br>ᚠᚱᛖ</div>
