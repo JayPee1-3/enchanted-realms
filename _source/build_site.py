@@ -40,6 +40,7 @@ def nav(active):
         return f'<li><a href="{slug(t)}.html"{cls}>{dot}{html.escape(t)}</a></li>'
     s = '<a class="brand" href="index.html"><span class="sigil">❂</span><span>The Enchanted<br>Realms</span></a>'
     s += '<input id="q" type="search" placeholder="Search the journal..." autocomplete="off"><ul id="qr"></ul>'
+    s += '<ul class="home"><li><a href="index.html"' + (' class="on"' if active is None else '') + '><span class="ic">🏰</span>Home</a></li></ul>'
     s += '<h4>Our Journal</h4><ul>' + ''.join(item(t,ICON[t]) for t in JOURNAL) + '</ul>'
     s += '<h4>The World</h4><ul>' + ''.join(item(t,ICON[t]) for t in WORLD) + '</ul>'
     s += '<h4>The Kingdoms</h4><ul>' + ''.join(item(k,None,c) for k,_,c,_ in KINGS) + '</ul>'

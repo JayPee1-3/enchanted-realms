@@ -79,3 +79,4 @@ footer{margin-top:44px;font:600 11px "Cinzel",serif;letter-spacing:.22em;text-tr
  .ph h1{font-size:34px}
  #menu{display:block;position:fixed;top:12px;left:12px;z-index:11;background:#3b2717;color:#e8c77a;border:1px solid #a8782c;border-radius:4px;font-size:22px;padding:4px 12px}
 }
+#side ul.home{margin-top:16px}#side ul.home a{font-family:"Cinzel",serif;font-size:16px;letter-spacing:.06em}
