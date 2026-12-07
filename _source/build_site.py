@@ -46,7 +46,7 @@ def nav(active):
     return s
 def page(title, inner, active, sub='', color='#b8862f', crumb='', seal='', over='The Enchanted Realms'):
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · The Enchanted Realms</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>{html.escape(title) if title=='The Enchanted Realms' else html.escape(title)+' · The Enchanted Realms'}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body style="--accent:{color}">
 <button id="menu" aria-label="Menu">☰</button>
