@@ -1,5 +1,5 @@
 import json, re, html, os, shutil
-A = json.load(open('/home/claude/wa/articles.json'))
+A = json.load(open('articles.json' if os.path.exists('articles.json') else '/home/claude/wa/articles.json'))
 A['Aetherion'] = ('<h2>The Crystal Kingdom</h2><p>Crystal mountains, glowing valleys and great libraries. Aetherions value knowledge above almost everything, and they believe the crystals hold the memories of creation.</p>'
  '<h3>What people are saying</h3><p>The crystals are losing their light, the magical barriers are weakening, and people across the kingdom are having strange visions.</p>'
  '<h3>Cities and towns</h3><ul><li><strong>Crystalspire</strong> - the capital</li><li><strong>Moonshard City</strong>, <strong>Lumenreach</strong>, <strong>Dawnspire</strong> and <strong>Skyreach Haven</strong> - the great cities</li><li><strong>Starfall Keep</strong> and <strong>Azureglade</strong> - smaller settlements</li></ul>'
@@ -73,7 +73,7 @@ for t in pages:
 # Atlas tiles -> add kingdom grid to atlas
 tiles = '<div class="tiles">' + ''.join(f'<a class="tile" href="{slug(k)}.html" style="--c:{c}"><span class="ti">{i}</span><b>{html.escape(k)}</b><small>{html.escape(s)}</small></a>' for k,s,c,i in KINGS) + '</div>'
 home = ('<p class="lead">Nine kingdoms share the Enchanted Realms. This is the party\'s journal: everything here is what the characters know or have heard - and stories are what people believe, not always the truth.</p>'
- '<div class="panel"><h3>Last time...</h3><p>Nothing yet - the adventure begins at Session 0 on Saturday 9 January 2027. Characters start at level 2.</p><p><a class="btn" href="chronicle.html">Read the Chronicle →</a></p></div>'
+ '<div class="panel"><h3>Last time...</h3><p>Nothing yet - the adventure begins at Session 0 (date TBC, January 2027). Characters start at level 2.</p><p><a class="btn" href="chronicle.html">Read the Chronicle →</a></p></div>'
  '<h2>The Kingdoms</h2>' + tiles +
  '<h2>The Journal</h2><div class="tiles small">' + ''.join(f'<a class="tile" href="{slug(t)}.html"><span class="ti">{ICON[t]}</span><b>{t}</b></a>' for t in JOURNAL+WORLD) + '</div>')
 open('site/index.html','w').write(page('The Enchanted Realms', home, None, "The Players' Journal", over='Being a true account of'))
