@@ -7,7 +7,7 @@ A['Aetherion'] = ('<h2>The Crystal Kingdom</h2><p>Crystal mountains, glowing val
  '<h3>Rivers and waters</h3><ul><li><strong>Lumen River</strong> - the main river, flowing from the northern mountains through the kingdom.</li><li><strong>Starlight Current</strong> - a silver-blue waterway carrying traces of ancient crystal energy.</li></ul>'
  "<h3>Who you'll meet there</h3><p>Human scholars and courtiers, High Elf crystal mages, Gnome crystal artificers, Aasimar born near the Celestial Sanctum, and Goliath miners from the Starfall Peaks. Common callings are sages, scribes, nobles, acolytes and artisans.</p>"
  "<p><em>What's written here is what most people believe - not always the truth.</em></p>")
-KINGS = [('Aetherion','The Crystal Kingdom','#7fb7d9','✦'),("Drak'Morath",'The Dragonspire Realm','#c4512b','🜂'),('Elderglen','The Autumn Vale','#c9922c','❦'),('Glimmerwick','The Hidden Fairy Village','#c77dbb','✧'),('Mycoria','The Whispering Mushroom Wilds','#8a9a4b','❀'),('Nivareth','The Frostheart Dominion','#9fc6d6','❄'),('Thalassara','The Tidal Spire','#3f8f9a','≈'),('Vyrnath','The Shadowfen Dominion','#6f5a8a','☾'),('The Hollow','A Kingdom of Legend','#5b4a5e','◌')]
+KINGS = [('Aetherion','The Crystal Kingdom','#7fb7d9','✦'),("Drak'Morath",'The Dragonspire Realm','#c4512b','🜂'),('Elderglen','The Autumn Vale','#c9922c','❦'),('Glimmerwick','The Hidden Fairy Village','#c77dbb','✧'),('Mycoria','The Whispering Mushroom Wilds','#8a9a4b','❀'),('Nivareth','The Frostheart Dominion','#9fc6d6','❄'),('Thalassara','The Tidal Spire','#3f8f9a','≈'),('Vyrnath','The Shadowfen Dominion','#6f5a8a','☾')]
 WORLD = ['Atlas of the Realms','Gods of the Realms','Peoples of the Realms','Languages and Calendar','Travel and Magic']
 JOURNAL = ['Chronicle','People Met','Lore and Legends','Factions We Know','The Party']
 ICON = {'Atlas of the Realms':'🧭','Gods of the Realms':'🕯','Peoples of the Realms':'👥','Languages and Calendar':'📜','Travel and Magic':'🗺','Chronicle':'📖','People Met':'🗝','Lore and Legends':'🐉','Factions We Know':'🛡','The Party':'⚔'}
@@ -72,13 +72,13 @@ for t in pages:
     index.append({'t':t,'u':slug(t)+'.html','x':re.sub(r'<[^>]+>',' ',html.unescape(A[t]))})
 # Atlas tiles -> add kingdom grid to atlas
 tiles = '<div class="tiles">' + ''.join(f'<a class="tile" href="{slug(k)}.html" style="--c:{c}"><span class="ti">{i}</span><b>{html.escape(k)}</b><small>{html.escape(s)}</small></a>' for k,s,c,i in KINGS) + '</div>'
-home = ('<p class="lead">Nine kingdoms share the Enchanted Realms. This is the party\'s journal: everything here is what the characters know or have heard - and stories are what people believe, not always the truth.</p>'
+home = ('<p class="lead">Eight kingdoms share the Enchanted Realms. This is the party\'s journal: everything here is what the characters know or have heard - and stories are what people believe, not always the truth.</p>'
  '<div class="panel"><h3>Last time...</h3><p>Nothing yet - the adventure begins at Session 0 (date TBC, January 2027). Characters start at level 2.</p><p><a class="btn" href="chronicle.html">Read the Chronicle →</a></p></div>'
  '<h2>The Kingdoms</h2>' + tiles +
  '<h2>The Journal</h2><div class="tiles small">' + ''.join(f'<a class="tile" href="{slug(t)}.html"><span class="ti">{ICON[t]}</span><b>{t}</b></a>' for t in JOURNAL+WORLD) + '</div>')
 open('site/index.html','w').write(page('The Enchanted Realms', home, None, "The Players' Journal", over='Being a true account of'))
-KEY = open('/home/claude/journal/web3forms_key.txt').read().strip() if os.path.exists('/home/claude/journal/web3forms_key.txt') else 'YOUR_ACCESS_KEY'
-form = f"""<p class="lead">Got a theory about the Hollow King? A suggestion for the next session? Something you noticed that nobody else did? Write it here and it goes straight to the DM.</p>
+KEY = open('web3forms_key.txt').read().strip() if os.path.exists('web3forms_key.txt') else 'YOUR_ACCESS_KEY'
+form = f"""<p class="lead">Got a theory about something you've seen? A suggestion for the next session? Something you noticed that nobody else did? Write it here and it goes straight to the DM.</p>
 <form id="theory" class="codex" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="{KEY}">
 <input type="hidden" name="from_name" value="The Enchanted Realms - Players' Journal">
