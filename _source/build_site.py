@@ -42,7 +42,7 @@ def nav(active):
     s += '<ul class="home"><li><a href="index.html"' + (' class="on"' if active is None else '') + '><span class="ic">🏰</span>Home</a></li></ul>'
     s += '<input id="q" type="search" placeholder="Search the journal..." autocomplete="off"><ul id="qr"></ul></div>'
     s += '<h4>Our Journal</h4><ul>' + ''.join(item(t,ICON[t]) for t in JOURNAL) + item('Share a Theory','🪶') + '</ul>'
-    s += '<h4>The World</h4><ul>' + ''.join(item(t,ICON[t]) for t in WORLD) + '</ul>'
+    s += '<h4>The World</h4><ul>' + item(WORLD[0],ICON[WORLD[0]]) + item('Map of the Realms','📍') + ''.join(item(t,ICON[t]) for t in WORLD[1:]) + '</ul>'
     s += '<h4>The Kingdoms</h4><ul>' + ''.join(item(k,None,c) for k,_,c,_ in KINGS) + '</ul>'
     return s
 def page(title, inner, active, sub='', color='#b8862f', crumb='', seal='', over='The Enchanted Realms'):
@@ -75,7 +75,7 @@ tiles = '<div class="tiles">' + ''.join(f'<a class="tile" href="{slug(k)}.html" 
 home = ('<p class="lead">Eight kingdoms share the Enchanted Realms. This is the party\'s journal: everything here is what the characters know or have heard - and stories are what people believe, not always the truth.</p>'
  '<div class="panel"><h3>Last time...</h3><p>Nothing yet - the adventure begins at Session 0 (date TBC, January 2027). Characters start at level 2.</p><p><a class="btn" href="chronicle.html">Read the Chronicle →</a></p></div>'
  '<h2>The Kingdoms</h2>' + tiles +
- '<h2>The Journal</h2><div class="tiles small">' + ''.join(f'<a class="tile" href="{slug(t)}.html"><span class="ti">{ICON[t]}</span><b>{t}</b></a>' for t in JOURNAL+WORLD) + '</div>')
+ '<h2>The Journal</h2><div class="tiles small">' + ''.join(f'<a class="tile" href="{slug(t)}.html"><span class="ti">{ICON[t]}</span><b>{t}</b></a>' for t in JOURNAL+WORLD) + '<a class="tile" href="map-of-the-realms.html"><span class="ti">📍</span><b>Map of the Realms</b></a></div>')
 open('site/index.html','w').write(page('The Enchanted Realms', home, None, "The Players' Journal", over='Being a true account of'))
 KEY = open('web3forms_key.txt').read().strip() if os.path.exists('web3forms_key.txt') else 'YOUR_ACCESS_KEY'
 form = f"""<p class="lead">Got a theory about something you've seen? A suggestion for the next session? Something you noticed that nobody else did? Write it here and it goes straight to the DM.</p>
@@ -100,8 +100,40 @@ document.getElementById('theory').addEventListener('submit',async e=>{{e.prevent
   else throw new Error(j.message)}}catch(err){{b.disabled=false;b.textContent='Seal and send to the DM';alert('Sorry, that did not send. Please try again, or message the DM on Discord.')}}}});
 </script>"""
 open('site/share-a-theory.html','w').write(page('Share a Theory', form, 'Share a Theory', 'A word in the DM\'s ear', over='Our Journal'))
+# Map of the Realms: what it shows comes from map.json (image, visited kingdoms, routes)
+MAP = json.load(open('map.json')) if os.path.exists('map.json') else {}
+MAPDATA = json.dumps({'image': MAP.get('image',''), 'visited': MAP.get('visited',[]), 'routes': MAP.get('routes',[])}).replace('<','\\u003c')
+MAPCSS = '''<style>
+#mapwrap{position:relative;margin:10px 0 6px;border:1px solid rgba(90,61,34,.5);border-radius:3px;box-shadow:0 2px 10px rgba(60,35,10,.25);overflow:hidden}
+#map{display:block;width:100%}
+#ov{position:absolute;inset:0;pointer-events:none}#ov>*{pointer-events:auto}
+.mpin{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,240,210,.85);background:radial-gradient(circle at 35% 30%,#fff6,transparent 55%),var(--c);color:#fff;font:700 16px "Cinzel",serif;text-shadow:0 1px 2px #0008;box-shadow:0 2px 5px #0007;cursor:pointer;padding:0}
+#ov .mpin{position:absolute}
+.mpin:focus-visible{outline:3px solid #e8c77a;outline-offset:2px}
+.mnote{width:270px;box-sizing:border-box;padding:14px 16px 12px;background:linear-gradient(160deg,#fbf3de,#efdcb2);border:1px solid #8a6a3a;border-top:4px solid var(--c);border-radius:4px;color:#3a2210;font:15px/1.45 "EB Garamond",serif;color-scheme:light;text-align:left}
+#ov .mnote{position:absolute;display:none;transform:rotate(var(--r,0deg));box-shadow:0 0 22px rgba(255,200,90,.8)}#ov .mnote.on{display:block}
+.mnote p{margin:0 0 7px}
+.mnote .nh{font:700 22px "Cinzel",serif;color:#3a2210;letter-spacing:.04em;margin:0}
+.mnote .k{font:italic 15px "IM Fell English",serif;color:#6b4a26;margin-bottom:8px}
+.mnote .say{border-left:3px solid var(--c);padding-left:8px;font-style:italic}
+.mnote .say b{font-style:normal}
+.mnote .st{font:600 12px "Cinzel",serif;letter-spacing:.06em;color:#6b4a26}
+.mnote .st i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #6b4a26;margin-right:6px;vertical-align:0}
+.mnote.inked .st i{background:var(--c)}
+.mnote a{font:600 13px "Cinzel",serif;color:#7a3b12}
+.maphint{text-align:center;font-family:"IM Fell English",serif;color:var(--muted)}
+</style>'''
+mapinner = ('<p class="lead">The eight kingdoms as the party knows them. Hover over a seal, or tap it, to read what people say about that kingdom. '
+ 'As the party travels, the places they have been will be inked in and their road drawn across the map.</p>'
+ + MAPCSS + '<div id="mapwrap"><canvas id="map" aria-label="Map of the Realms with a seal for each of the eight kingdoms"></canvas><div id="ov"></div></div>'
+ '<p class="maphint">Click a seal to keep its note open. Click the map or press Escape to close it.</p>'
+ '<script id="mapdata" type="application/json">' + MAPDATA + '</script><script src="map.js"></script>')
+open('site/map-of-the-realms.html','w').write(page('Map of the Realms', mapinner, 'Map of the Realms', 'Where the party has been', over='The World'))
+index.append({'t':'Map of the Realms','u':'map-of-the-realms.html','x':'Map of the Realms. The eight kingdoms as the party knows them, with the places they have visited and the roads they have travelled.'})
+if isinstance(MAP.get('image'), str) and MAP['image'] and os.path.exists(MAP['image']):
+    os.makedirs(os.path.dirname('site/'+MAP['image']), exist_ok=True); shutil.copy(MAP['image'], 'site/'+MAP['image'])
 open('site/search-index.json','w').write(json.dumps(index))
-for f in ('style.css','search.js'): shutil.copy(f, 'site/'+f)
+for f in ('style.css','search.js','map.js'): shutil.copy(f, 'site/'+f)
 shutil.copytree('art','site/art',dirs_exist_ok=True)
 open('site/.nojekyll','w').write('')
 print('pages', len(pages)+1)
